@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 标题栏 */
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  background: #16162a;
+  -webkit-app-region: drag;
+}
+
+.titlebar-text {
+  font-size: 13px;
+  color: #888;
+}
+
+.titlebar-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-btn:hover {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* 主容器 */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 20px;
+  height: calc(100vh - 36px);
+}
+
+/* 模式切换 */
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #888;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.mode-btn.active {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #fff;
+}
+
+/* 倒计时环形 */
+.timer-display {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-bottom: 30px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-bg {
+  fill: none;
+  stroke: #2a2a4a;
+  stroke-width: 6;
+}
+
+.progress-fill {
+  fill: none;
+  stroke: #e74c3c;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: #fff;
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.control-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 10px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  border-color: #555;
+  color: #fff;
+}
+
+.control-btn.primary {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #fff;
+  min-width: 100px;
+}
+
+.control-btn.primary:hover {
+  background: #c0392b;
+  border-color: #c0392b;
+}
+
+.control-btn.primary.running {
+  background: #f39c12;
+  border-color: #f39c12;
+}
+
+.control-btn.primary.running:hover {
+  background: #e67e22;
+  border-color: #e67e22;
+}
+
+/* 统计 */
+.stats {
+  color: #666;
+  font-size: 13px;
+}
